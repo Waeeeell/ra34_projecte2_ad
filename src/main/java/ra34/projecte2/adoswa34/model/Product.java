@@ -5,6 +5,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "products")
@@ -42,6 +44,9 @@ public class Product {
 
     @UpdateTimestamp
     private LocalDateTime dataUpdated;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<OrderItem> orderItems = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -117,6 +122,14 @@ public class Product {
 
     public LocalDateTime getDataUpdated() {
         return dataUpdated;
+    }
+
+    public Set<OrderItem> getOrderItems() {
+        return orderItems;
+    }
+
+    public void setOrderItems(Set<OrderItem> orderItems) {
+        this.orderItems = orderItems;
     }
 
     public void setDataUpdated(LocalDateTime dataUpdated) {

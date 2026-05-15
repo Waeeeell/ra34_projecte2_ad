@@ -13,7 +13,6 @@ public class ProductDTO {
     private BigDecimal rating;
     private ProductCondition condition;
 
-    // Constructor que mapea desde la Entidad al DTO
     public ProductDTO(Product p) {
         this.id = p.getId();
         this.name = p.getName();
@@ -24,7 +23,6 @@ public class ProductDTO {
         this.condition = p.getCondition();
     }
 
-    // Getters
     public Long getId() {
         return id;
     }
